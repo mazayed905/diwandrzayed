@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ديوان محمد زايد | افتتاحية + فهرس</title>
+  <meta name="description" content="افتتاحية ديوان شعري للشاعر الدكتور محمد زايد مع فهرس القصائد وتنقّل التالي/السابق داخل ملف واحد." />
+  <style>
+    :root{
+      --bg:#0b1020; --bg2:#0a0f1d; --card:#0f1731cc;
+      --text:#e9ecff; --muted:#b9c0ffcc; --gold:#ffd98a; --accent:#7ad7ff;
+      --line:#ffffff1a; --shadow:0 20px 50px rgba(0,0,0,.45); --radius:22px;
+      --serif:"Georgia","Times New Roman","Amiri","Scheherazade New",serif;
+      --sans:system-ui,-apple-system,"Segoe UI","Tahoma","Arial",sans-serif;
+    }
+    [data-theme="light"]{
+      --bg:#f7f8ff; --bg2:#eef1ff; --card:#ffffffcc;
+      --text:#101225; --muted:#2c315fcc; --gold:#9b6a00; --accent:#0a6cff;
+      --line:#1012251a; --shadow:0 18px 45px rgba(16,18,37,.18);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--text); font-family:var(--sans);
+      background:
+        radial-gradient(1200px 700px at 15% 20%, rgba(122,215,255,.16), transparent 60%),
+        radial-gradient(900px 600px at 85% 15%, rgba(255,217,138,.14), transparent 55%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      overflow-x:hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    .wrap{min-height:100%; display:flex; align-items:center; justify-content:center; padding:28px 18px 80px;}
+    .frame{width:min(980px,100%); position:relative;}
+    .frame:before,.frame:after{
+      content:""; position:absolute; inset:-16px;
+      border-radius:calc(var(--radius) + 18px); border:1px solid var(--line); pointer-events:none;
+      background:linear-gradient(135deg, rgba(255,255,255,.10), transparent 45%),
+                 linear-gradient(315deg, rgba(255,255,255,.08), transparent 40%);
+    }
+    .frame:after{
+      inset:-34px; border-radius:calc(var(--radius) + 36px);
+      border:1px dashed var(--line); opacity:.65;
+    }
+    .card{
+      position:relative; border-radius:var(--radius); box-shadow:var(--shadow);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, var(--card), transparent 140%);
+      backdrop-filter: blur(10px);
+      padding:28px 26px 20px;
+      overflow:hidden;
+    }
+    .ornament,.ornament2{position:absolute; border-radius:50%; filter:blur(2px); pointer-events:none;}
+    .ornament{
+      inset:-120px -120px auto auto; width:420px; height:420px; opacity:.9; transform:rotate(8deg);
+      background:radial-gradient(circle at 30% 30%, rgba(255,217,138,.22), transparent 60%),
+                 radial-gradient(circle at 70% 70%, rgba(122,215,255,.18), transparent 60%);
+    }
+    .ornament2{
+      inset:auto auto -140px -140px; width:520px; height:520px; opacity:.85;
+      background:radial-gradient(circle at 35% 35%, rgba(122,215,255,.18), transparent 60%),
+                 radial-gradient(circle at 70% 65%, rgba(255,217,138,.14), transparent 62%);
+    }
+
+    /* Author strip */
+    .author{
+      display:flex; align-items:center; gap:14px;
+      padding:12px 14px; border:1px solid var(--line); border-radius:18px;
+      background:rgba(255,255,255,.05); margin-bottom:16px;
+    }
+    .avatar{
+      width:96px; height:96px; border-radius:18px; border:1px solid var(--line);
+      overflow:hidden; background:rgba(255,255,255,.06); display:grid; place-items:center;
+      box-shadow:0 12px 28px rgba(0,0,0,.22); flex:0 0 auto;
+    }
+    .avatar img{width:100%; height:100%; object-fit:cover; display:block}
+    .avatar svg{width:38px; height:38px; opacity:.95}
+    .author-meta{display:flex; flex-direction:column; gap:4px; flex:1 1 auto; min-width:220px;}
+    .author-name{
+      margin:0; font-family:var(--serif); font-weight:900; letter-spacing:.2px;
+      font-size:18px; line-height:1.25;
+    }
+    .author-desc{margin:0; color:var(--muted); font-size:13px; line-height:1.7;}
+    .author-note{margin-top:6px; color:var(--muted); font-size:12.5px; line-height:1.7;}
+
+    /* Header */
+    header{
+      display:flex; gap:14px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;
+      padding-bottom:14px; border-bottom:1px solid var(--line);
+    }
+    .title{display:flex; flex-direction:column; gap:8px; min-width:260px;}
+    .badge{
+      display:inline-flex; align-items:center; gap:10px; width:fit-content;
+      padding:8px 12px; border-radius:999px; border:1px solid var(--line);
+      background:rgba(255,255,255,.06); font-size:13px; color:var(--muted);
+    }
+    .badge .dot{width:8px; height:8px; border-radius:99px; background:var(--accent); box-shadow:0 0 0 3px rgba(122,215,255,.15);}
+    h1{margin:0; font-family:var(--serif); letter-spacing:.2px; font-weight:700; font-size:clamp(24px,2.7vw,36px); line-height:1.25;}
+    .subtitle{margin:0; color:var(--muted); font-size:14.5px; line-height:1.7; max-width:62ch;}
+
+    /* Buttons */
+    button{
+      appearance:none; border:1px solid var(--line); background:rgba(255,255,255,.06);
+      color:var(--text); padding:10px 12px; border-radius:14px; cursor:pointer;
+      font-weight:800; font-size:13px; transition:transform .12s ease, background .2s ease;
+      user-select:none; white-space:nowrap;
+    }
+    button:hover{transform:translateY(-1px); background:rgba(255,255,255,.10);}
+    button:active{transform:translateY(0px);}
+    .btn-primary{border-color:rgba(122,215,255,.35); background:linear-gradient(180deg, rgba(122,215,255,.18), rgba(255,255,255,.06));}
+    .btn-ghost{background:transparent;}
+    .btn-warn{border-color:rgba(255,210,122,.35); background:linear-gradient(180deg, rgba(255,210,122,.14), rgba(255,255,255,.06));}
+    .actions{display:flex; gap:10px; align-items:center; justify-content:flex-end; flex-wrap:wrap;}
+    .nav{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px; border-radius:999px; border:1px solid var(--line);
+      background:rgba(255,255,255,.05); color:var(--muted); font-size:13px;
+    }
+
+    /* Pages */
+    .page{display:none; padding-top:18px;}
+    .page.active{display:block;}
+
+    /* Poem */
+    .poem-card{border:1px solid var(--line); border-radius:18px; background:rgba(255,255,255,.05); padding:20px 18px;}
+    .poem-title{display:flex; gap:12px; align-items:baseline; justify-content:space-between; flex-wrap:wrap; margin-bottom:8px;}
+    .poem-title h2{margin:0; font-family:var(--serif); font-size:clamp(18px,2.1vw,24px); letter-spacing:.2px;}
+    .poem-title .byline{color:var(--muted); font-size:13px;}
+    .verse{
+      font-family:var(--serif);
+      font-size:clamp(18px,2.15vw,22px);
+      line-height:2.15; margin:0;
+      white-space:pre-wrap; /* mobile-friendly */
+      word-break: break-word;
+    }
+    .verse .hl{color:var(--gold); text-shadow:0 0 18px rgba(255,217,138,.22);}
+
+    /* Index */
+    .grid{display:grid; grid-template-columns:1fr; gap:14px;}
+    .index-card{
+      border:1px solid var(--line); border-radius:18px; background:rgba(255,255,255,.05);
+      padding:16px; display:flex; gap:14px; align-items:flex-start;
+      cursor:pointer; transition:transform .12s ease, background .2s ease;
+    }
+    .index-card:hover{transform:translateY(-1px); background:rgba(255,255,255,.08);}
+    .num{
+      width:44px; height:44px; border-radius:16px; display:grid; place-items:center;
+      border:1px solid var(--line); background:rgba(255,255,255,.06);
+      font-weight:900; font-family:var(--serif); color:var(--gold);
+      box-shadow:0 10px 24px rgba(0,0,0,.18); flex:0 0 auto;
+    }
+    .idx-meta{flex:1 1 auto;}
+    .idx-title{margin:0; font-family:var(--serif); font-size:18px; letter-spacing:.2px; line-height:1.35;}
+    .idx-snippet{margin:6px 0 0; color:var(--muted); font-size:13.5px; line-height:1.8;}
+
+    /* Footer */
+    footer{
+      margin-top:16px; padding-top:14px; border-top:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      color:var(--muted); font-size:12.5px;
+    }
+    .sig{display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:.3px; color:var(--text); opacity:.92;}
+    .sig .star{color:var(--accent); text-shadow:0 0 18px rgba(122,215,255,.25); font-size:15px;}
+
+    @media print{
+      body{background:white}
+      .wrap{padding:0}
+      .frame:before,.frame:after,.ornament,.ornament2,.actions,.badge,.nav{display:none !important;}
+      .card{box-shadow:none; border:none; background:white; padding:0}
+      header{border-bottom:1px solid #ddd}
+      .poem-card,.index-card,.author{border:1px solid #ddd; background:white}
+      .verse{color:#111}
+      .subtitle,.byline,footer,.idx-snippet,.author-desc,.author-note{color:#444}
+    }
+    @media (max-width:520px){
+      .card{padding:24px 16px 18px;}
+      .poem-card{padding:16px 14px;}
+      .author{gap:12px}
+      .avatar{width:86px; height:86px}
+      button{padding:10px 11px;}
+      .num{width:42px; height:42px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <main class="frame" aria-label="ديوان شعري">
+      <section class="card">
+        <div class="ornament" aria-hidden="true"></div>
+        <div class="ornament2" aria-hidden="true"></div>
+
+        <!-- Author strip with embedded image filename -->
+        <section class="author" aria-label="الشاعر">
+          <div class="avatar">
+            <!-- ضع صورتك بجانب index.html باسم: mozayed.jpg (أو mozayed.png) -->
+            <img id="authorPhoto" src="mozayed.jpg" alt="صورة الشاعر محمد زايد"
+                 onerror="this.onerror=null; this.style.display='none'; document.getElementById('photoPlaceholder').style.display='block';" />
+            <svg id="photoPlaceholder" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:none">
+              <path d="M12 12a4.2 4.2 0 1 0-4.2-4.2A4.2 4.2 0 0 0 12 12Z" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M4.2 20.4c1.3-3.3 4.3-5.4 7.8-5.4s6.5 2.1 7.8 5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="author-meta">
+            <p class="author-name">الشاعر الدكتور <span style="color:var(--gold)">محمد زايد</span></p>
+            <p class="author-desc">افتتاحية ديوان: <strong>“لأجل العهد”</strong> + فهرس القصائد (ملف واحد).</p>
+</div>
+        </section>
+
+        <header>
+          <div class="title">
+            <div class="badge" aria-label="وسم">
+              <span class="dot" aria-hidden="true"></span>
+              <span id="badgeText">افتتاحية الديوان • نصٌّ عن العهد والشك</span>
+            </div>
+            <h1>ديوانٌ شعري — <span style="color:var(--gold)">محمد زايد</span></h1>
+            <p class="subtitle">تنقّل بين القصائد عبر “التالي/السابق”، وافتح القصائد من “فهرس الديوان”.</p>
+          </div>
+
+          <div class="actions" aria-label="أدوات">
+            <div class="nav" aria-label="تنقّل">
+              <button id="toPoemBtn" class="btn-primary" type="button">📜 القصيدة</button>
+              <button id="toIndexBtn" type="button">📚 فهرس الديوان</button>
+              <span class="pill" id="poemCounter">قصيدة 1 / 1</span>
+              <button id="prevBtn" class="btn-warn" type="button">⬅️ السابق</button>
+              <button id="nextBtn" class="btn-warn" type="button">التالي ➡️</button>
+            </div>
+            <button id="themeBtn" type="button" aria-pressed="false">🌙/☀️ المظهر</button>
+            <button id="focusBtn" type="button" aria-pressed="false">📖 وضع القراءة</button>
+            <button id="printBtn" type="button">🖨️ طباعة</button>
+          </div>
+        </header>
+
+        <!-- PAGE 1 -->
+        <section class="page active" id="pagePoem" aria-label="القصيدة">
+          <article class="poem-card">
+            <div class="poem-title">
+              <h2 id="poemTitle">لأجل العهد</h2>
+              <div class="byline">قصيدة للشاعر الدكتور <strong>محمد زايد</strong></div>
+            </div>
+
+            <p class="verse" id="poemText">جارٍ تحميل القصيدة…</p>
+
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+              <button id="copyBtn" type="button">📋 نسخ القصيدة</button>
+              <button id="hiliteBtn" type="button">✨ إبراز</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- PAGE 2 -->
+        <section class="page" id="pageIndex" aria-label="فهرس الديوان">
+          <div class="poem-card" style="margin-bottom:14px">
+            <div class="poem-title" style="margin-bottom:0">
+              <h2 style="margin:0">فهرس الديوان</h2>
+              <div class="byline">ترقيم القصائد + فتح مباشر</div>
+            </div>
+            <p class="subtitle" style="margin-top:10px">
+              اضغط على أي قصيدة للانتقال إليها.
+            </p>
+          </div>
+          <div class="grid" id="indexList"></div>
+        </section>
+
+        <footer>
+          <div class="sig" aria-label="توقيع">
+            <span class="star" aria-hidden="true">✦</span>
+            <span>Design &amp; Layout — <span style="color:var(--gold)">Dr. Mohammed Zayed</span></span>
+          </div>
+          <div><span id="stamp"></span></div>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // نسخة JavaScript متوافقة بقوة مع Safari والهواتف (بدون template literals / const / let)
+    (function(){
+      // -----------------------------
+      // Poems data (ES5)
+      // -----------------------------
+      var POEMS = [
+        {
+          title: "لأجل العهد",
+          badge: "افتتاحية الديوان • نصٌّ عن العهد والشك",
+          lines: [
+            "لأجلِ العهدِ أكتبُ: لا لشَكِّي،",
+            "وشَكِّي قد نما من كَسرِ عهدي.",
+            "",
+            "تُسمِّينَ الذي قد كانَ ظلمًا،",
+            "وظُلمُكِ خانَ صدقَ العهدِ عمدي.",
+            "",
+            "لقد حذَّرتُ مما قد جرى الآن،",
+            "فأنتِ بنقضِ وعدٍ خُنتِ عهدي.",
+            "",
+            "وماذا يعني اتصالٌ طالَ ليلًا؟",
+            "أيكفي أن يُسمّى شُغلَ بعدِ؟",
+            "",
+            "لكم وضعتُ حدًّا ثم تلكَ الـ",
+            "ـحدودُ خرجتِ عنها دونَ قصدِ.",
+            "",
+            "وتطلبينَ عذرًا بعدَ فعلٍ،",
+            "فهيهاتَ اعتذاري ليسَ جهدي.",
+            "",
+            "أنا ما شكَّ قلبي في كرامٍ،",
+            "لكنَّ الخديعةَ رصاصةٌ أُطلقتْ بصدري.",
+            "",
+            "فكأسُ الهوى أصابَ قلبي،",
+            "وَسْمُ الخديعةِ أشعلَ بُعدي."
+          ]
+        }
+      ];
+
+      // Elements
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('themeBtn');
+      var focusBtn = document.getElementById('focusBtn');
+      var printBtn = document.getElementById('printBtn');
+
+      var toPoemBtn = document.getElementById('toPoemBtn');
+      var toIndexBtn = document.getElementById('toIndexBtn');
+      var prevBtn = document.getElementById('prevBtn');
+      var nextBtn = document.getElementById('nextBtn');
+      var poemCounter = document.getElementById('poemCounter');
+
+      var pagePoem = document.getElementById('pagePoem');
+      var pageIndex = document.getElementById('pageIndex');
+
+      var badgeText = document.getElementById('badgeText');
+      var poemTitle = document.getElementById('poemTitle');
+      var poemText = document.getElementById('poemText');
+      var indexList = document.getElementById('indexList');
+
+      var copyBtn = document.getElementById('copyBtn');
+      var hiliteBtn = document.getElementById('hiliteBtn');
+      var stamp = document.getElementById('stamp');
+
+      // Timestamp
+      try{
+        var now = new Date();
+        var fmt = new Intl.DateTimeFormat('ar-SA', { dateStyle:'full' });
+        stamp.textContent = "تاريخ التوليد: " + fmt.format(now);
+      }catch(e){
+        stamp.textContent = "";
+      }
+
+      // Theme
+      function setTheme(next){
+        root.setAttribute('data-theme', next);
+        try{ localStorage.setItem('mz_theme', next); }catch(e){}
+        themeBtn.setAttribute('aria-pressed', next === 'light' ? 'true' : 'false');
+      }
+      var savedTheme = null;
+      try{ savedTheme = localStorage.getItem('mz_theme'); }catch(e){}
+      if(savedTheme){ root.setAttribute('data-theme', savedTheme); }
+      themeBtn.onclick = function(){
+        var cur = root.getAttribute('data-theme') || 'dark';
+        setTheme(cur === 'light' ? 'dark' : 'light');
+      };
+      themeBtn.setAttribute('aria-pressed', (root.getAttribute('data-theme') === 'light') ? 'true' : 'false');
+
+      // Focus mode
+      var focused = false;
+      focusBtn.onclick = function(){
+        focused = !focused;
+        focusBtn.setAttribute('aria-pressed', focused ? 'true' : 'false');
+        var card = document.querySelector('.card');
+        var frame = document.querySelector('.frame');
+        if(focused){
+          frame.style.width = 'min(860px, 100%)';
+          card.style.padding = '38px 26px 28px';
+        }else{
+          frame.style.width = '';
+          card.style.padding = '';
+        }
+      };
+
+      // Print
+      printBtn.onclick = function(){ window.print(); };
+
+      // Pages
+      function showPage(which){
+        if(which === 'poem'){
+          pagePoem.className = 'page active';
+          pageIndex.className = 'page';
+          toPoemBtn.className = 'btn-primary';
+          toIndexBtn.className = '';
+        }else{
+          pageIndex.className = 'page active';
+          pagePoem.className = 'page';
+          toIndexBtn.className = 'btn-primary';
+          toPoemBtn.className = '';
+        }
+        if(highlighted){ toggleHighlight(false); }
+        try{ window.scrollTo({top:0, behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
+      }
+      toPoemBtn.onclick = function(){ showPage('poem'); };
+      toIndexBtn.onclick = function(){ showPage('index'); };
+
+      // Render poem
+      var current = 0;
+      var highlighted = false;
+      var keys = ["العهد","الشك","وعد","حد","حدود","الخديعة","رصاصة","الهوى","قلب"];
+
+      function escapeHTML(s){
+        return String(s).replace(/[&<>"']/g, function(m){
+          return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]);
+        });
+      }
+      function poemTextString(p){
+        return (p.lines || []).join("\n");
+      }
+      function updateCounter(){
+        poemCounter.textContent = "قصيدة " + (current+1) + " / " + POEMS.length;
+      }
+      function renderPoem(idx){
+        current = (idx + POEMS.length) % POEMS.length;
+        var p = POEMS[current];
+        poemTitle.textContent = p.title;
+        badgeText.textContent = p.badge || "قصيدة من الديوان";
+        poemText.textContent = poemTextString(p);
+        highlighted = false;
+        hiliteBtn.textContent = "✨ إبراز";
+        updateCounter();
+      }
+
+      function toggleHighlight(force){
+        var on = (typeof force === "boolean") ? force : !highlighted;
+        highlighted = on;
+        var p = POEMS[current];
+        var original = poemTextString(p);
+
+        if(!highlighted){
+          poemText.textContent = original;
+          hiliteBtn.textContent = "✨ إبراز";
+          return;
+        }
+        var out = escapeHTML(original);
+        for(var i=0;i<keys.length;i++){
+          var k = keys[i];
+          // simple global replace (safe-ish)
+          var re = new RegExp("(" + k + ")", "g");
+          out = out.replace(re, '<span class="hl">$1</span>');
+        }
+        poemText.innerHTML = out.replace(/\n/g, "<br>");
+        hiliteBtn.textContent = "💫 إلغاء الإبراز";
+      }
+      hiliteBtn.onclick = function(){ toggleHighlight(); };
+
+      prevBtn.onclick = function(){ showPage('poem'); renderPoem(current - 1); };
+      nextBtn.onclick = function(){ showPage('poem'); renderPoem(current + 1); };
+
+      // Copy
+      copyBtn.onclick = function(){
+        var txt = poemTextString(POEMS[current]).replace(/\n{3,}/g, "\n\n").trim();
+        function done(){
+          copyBtn.textContent = "✅ تم النسخ";
+          setTimeout(function(){ copyBtn.textContent = "📋 نسخ القصيدة"; }, 1200);
+        }
+        // clipboard API fallback
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(done).catch(function(){
+            var ta = document.createElement('textarea');
+            ta.value = txt;
+            document.body.appendChild(ta);
+            ta.select();
+            try{ document.execCommand('copy'); }catch(e){}
+            document.body.removeChild(ta);
+            done();
+          });
+        }else{
+          var ta2 = document.createElement('textarea');
+          ta2.value = txt;
+          document.body.appendChild(ta2);
+          ta2.select();
+          try{ document.execCommand('copy'); }catch(e){}
+          document.body.removeChild(ta2);
+          done();
+        }
+      };
+
+      // Index
+      function firstLine(lines){
+        for(var i=0;i<lines.length;i++){
+          var t = (lines[i] || "").trim();
+          if(t.length) return t;
+        }
+        return "";
+      }
+      function renderIndex(){
+        indexList.innerHTML = "";
+        for(var i=0;i<POEMS.length;i++){
+          (function(i){
+            var p = POEMS[i];
+            var card = document.createElement('div');
+            card.className = 'index-card';
+            card.setAttribute('role','button');
+            card.setAttribute('tabindex','0');
+            card.setAttribute('aria-label', "فتح القصيدة رقم " + (i+1) + ": " + p.title);
+
+            card.innerHTML =
+              '<div class="num">' + (i+1) + '</div>' +
+              '<div class="idx-meta">' +
+                '<p class="idx-title">' + escapeHTML(p.title) + '</p>' +
+                '<p class="idx-snippet">' + escapeHTML(firstLine(p.lines || [])) + '</p>' +
+              '</div>';
+
+            card.onclick = function(){
+              renderPoem(i);
+              showPage('poem');
+            };
+            card.onkeydown = function(e){
+              e = e || window.event;
+              var key = e.key || e.keyCode;
+              if(key === 'Enter' || key === ' ' || key === 13 || key === 32){
+                if(e.preventDefault) e.preventDefault();
+                renderPoem(i);
+                showPage('poem');
+              }
+            };
+            indexList.appendChild(card);
+          })(i);
+        }
+        updateCounter();
+      }
+
+      // Init
+      renderPoem(0);
+      renderIndex();
+    })();
+  </script>
+</body>
+</html>
